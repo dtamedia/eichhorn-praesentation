@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. Kathryn Eichhorn – Site Addon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:"Roundo"; src:local("Roundo Variable"), url(fonts/Roundo-Variable.ttf) format("truetype"); font-weight:200 700; font-display:swap; }
+  :root { --cream:#E3DFDC; --dark:#141615; --foot:#0F1012; --u:calc(100vw / 1440);
+    --head:"Roundo","Outfit",sans-serif; --body:"Futura PT Web","futura-pt","Jost","Futura",sans-serif;
+    --osmo:cubic-bezier(.625,.05,0,1); }
+  * { box-sizing:border-box; margin:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--cream); color:var(--dark); font-family:var(--body); font-size:calc(20 * var(--u)); line-height:1.3; overflow-x:hidden; }
+  a { color:inherit; }
+  img { display:block; }
+
+  .row { display:flex; }
+  .cell { position:relative; overflow:hidden; flex:none; }
+  .col { display:flex; flex-direction:column; flex:none; }
+  .dark { background:var(--dark); color:var(--cream); }
+  .cream { background:var(--cream); }
+  .white { background:#fff; }
+  .foot { background:var(--foot); color:var(--cream); }
+
+  .w720 { width:50%; } .w480 { width:33.3333%; } .w960 { width:66.6667%; } .w360 { width:25%; }
+  .h900 { height:calc(900 * var(--u)); } .h720 { height:calc(720 * var(--u)); } .h450 { height:calc(450 * var(--u)); } .h360 { height:calc(360 * var(--u)); }
+  .col.w480 > .cell { width:100%; }
+
+  .sm, .lbl, .hl { position:absolute; left:calc(48 * var(--u)); }
+  .sm { top:calc(44 * var(--u)); font-size:calc(18 * var(--u)); opacity:.6; }
+  .sm.r { left:auto; right:calc(48 * var(--u)); }
+  .sm.solid { opacity:1; }
+  .lbl { top:calc(76 * var(--u)); }
+  .hl { bottom:calc(44 * var(--u)); font-family:var(--head); font-weight:200; line-height:1.04; letter-spacing:-.01em; }
+  .xl { font-size:calc(132 * var(--u)); } .l { font-size:calc(96 * var(--u)); } .m { font-size:calc(64 * var(--u)); }
+
+  .pic { background:center/cover no-repeat; }
+  .crop img { position:absolute; max-width:none; left:calc(var(--x) * var(--u)); top:calc(var(--y) * var(--u)); width:calc(var(--w) * var(--u)); height:auto; }
+
+  .pdf { height:calc(200 * var(--u)); display:flex; align-items:center; justify-content:space-between; padding:0 calc(48 * var(--u)); text-decoration:none; }
+  .pdf span { opacity:.6; }
+  .pdf b { font-family:var(--head); font-weight:200; font-size:calc(56 * var(--u)); letter-spacing:-.01em; background:linear-gradient(currentColor,currentColor) 0 100% / 100% 1px no-repeat; padding-bottom:.08em; transition:background-size .7s var(--osmo); }
+  .pdf b i { font-style:normal; display:inline-block; margin-left:.35em; transition:transform .7s var(--osmo); }
+  .pdf:hover b { background-size:0 1px; background-position:100% 100%; }
+  .pdf:hover b i { transform:translateY(.18em); }
+
+  .sw .sm { opacity:1; font-size:calc(20 * var(--u)); top:calc(36 * var(--u)); left:calc(40 * var(--u)); }
+  .sw .hex { position:absolute; left:calc(40 * var(--u)); bottom:calc(36 * var(--u)); font-size:calc(18 * var(--u)); opacity:.7; }
+  .sw .hl { left:calc(40 * var(--u)); bottom:calc(36 * var(--u)); font-size:calc(39 * var(--u)); }
+
+  .only-m { display:none; }
+
+  /* ruhiges Einblenden */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity:0; transform:translateY(calc(28 * var(--u))); transition:opacity 1.1s var(--osmo), transform 1.1s var(--osmo); }
+    .js .in .rv { opacity:1; transform:none; }
+    .js .pic, .js .crop img { transition:transform 1.6s var(--osmo), opacity 1.2s var(--osmo); }
+    .js .cell.pic:not(.in) { opacity:0; }
+    .js .crop:not(.in) img { opacity:0; transform:translateY(calc(40 * var(--u))); }
+  }
+
+  @media (max-width:767px) {
+    :root { --u:calc(100vw / 390); }
+    body { font-size:calc(16 * var(--u)); }
+    .row, .col { flex-direction:column; }
+    .cell, .col { width:100% !important; }
+    .only-d { display:none !important; }
+    .only-m { display:block; }
+    .sm, .lbl, .hl { left:calc(24 * var(--u)); }
+    .sm { top:calc(24 * var(--u)); font-size:calc(14 * var(--u)); }
+    .sm.r { right:calc(24 * var(--u)); }
+    .lbl { top:calc(46 * var(--u)); }
+    .hl { bottom:calc(24 * var(--u)); }
+    .xl { font-size:calc(68 * var(--u)); } .l { font-size:calc(64 * var(--u)); } .m { font-size:calc(48 * var(--u)); } .m.q { font-size:calc(44 * var(--u)); }
+    .t-title { height:calc(700 * var(--u)); }
+    .t-kopf { height:calc(250 * var(--u)); }
+    .t-ch { height:calc(360 * var(--u)); } .t-ch.first { height:calc(400 * var(--u)); }
+    .t-bild { height:calc(390 * var(--u)); } .t-bild.low { height:calc(300 * var(--u)); }
+    .t-kal { height:calc(480 * var(--u)); }
+    .t-full { height:auto; }
+    .t-full img { position:static; width:100%; }
+    .crop:not(.t-full) img { left:calc(var(--mx) * var(--u)); top:calc(var(--my) * var(--u)); width:calc(var(--mw) * var(--u)); }
+    .o1 { order:1; } .o2 { order:2; } .o3 { order:3; }
+    .pdf { height:calc(132 * var(--u)); flex-direction:column; align-items:flex-start; justify-content:space-between; padding:calc(24 * var(--u)); }
+    .pdf span { font-size:calc(14 * var(--u)); }
+    .pdf b { font-size:calc(30 * var(--u)); }
+    .sw-row { flex-direction:row; flex-wrap:wrap; }
+    .sw-row .sw { width:33.3333% !important; height:calc(195 * var(--u)); }
+    .sw-row .sw.font { width:100% !important; }
+    .sw .sm { font-size:calc(16 * var(--u)); top:calc(16 * var(--u)); left:calc(16 * var(--u)); }
+    .sw .hex { font-size:calc(14 * var(--u)); left:calc(16 * var(--u)); bottom:calc(16 * var(--u)); }
+    .sw.font .sm { left:calc(24 * var(--u)); top:calc(24 * var(--u)); }
+    .sw .hl { left:calc(24 * var(--u)); bottom:calc(24 * var(--u)); font-size:calc(39 * var(--u)); }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<main>
+  <!-- Titel + Magazin -->
+  <section class="row">
+    <div class="cell w720 h900 dark t-title">
+      <div class="sm solid rv">Dr. Kathryn Eichhorn</div>
+      <div class="sm solid r rv">Site Addon</div>
+      <h1 class="hl xl rv">Magazin,<br>Podcast,<br>Termin.</h1>
+    </div>
+    <div class="cell w720 h900 cream crop t-kopf" style="--x:0;--y:0;--w:720;--mx:-122;--my:0;--mw:634">
+      <img src="img/magazin.jpg" alt="Entwurf Magazin-Übersicht">
+    </div>
+  </section>
+
+  <!-- 01 Magazin -->
+  <section class="row">
+    <div class="cell w480 h720 white t-ch first o1">
+      <div class="sm rv">01</div><div class="lbl rv">Magazin</div>
+      <h2 class="hl l rv">Nähe &amp;<br>Distanz.</h2>
+    </div>
+    <div class="cell w480 h720 pic t-bild o3" style="background-image:url(img/formen.jpg)" role="img" aria-label="Titelbild"></div>
+    <div class="cell w480 h720 dark t-ch o2">
+      <div class="sm rv">Dein Wunsch</div>
+      <p class="hl m q rv">„Kein Blog.<br>Ein Magazin.“</p>
+    </div>
+  </section>
+  <a class="pdf dark" href="pdf/eichhorn-magazin.pdf" download><span>Magazin · ganze Seite</span><b>Als PDF herunterladen<i>↓</i></b></a>
+
+  <!-- 02 Artikel -->
+  <section class="row">
+    <div class="cell w960 h900 cream crop only-d" style="--x:-132;--y:-35;--w:1224">
+      <img src="img/artikel.jpg" alt="Entwurf Artikelseite, Kopf mit Audio-Player">
+    </div>
+    <div class="col w480">
+      <div class="cell h450 white t-ch">
+        <div class="sm rv">02</div><div class="lbl rv">Artikel</div>
+        <h2 class="hl m rv">Lesen<br>oder hören.</h2>
+      </div>
+      <div class="cell h450 cream crop t-full" style="--x:110;--y:48;--w:260">
+        <img src="img/artikel-mobil.jpg" alt="Entwurf Artikelseite mobil">
+      </div>
+    </div>
+  </section>
+  <a class="pdf dark" href="pdf/eichhorn-artikel.pdf" download><span>Artikel · ganze Seite</span><b>Als PDF herunterladen<i>↓</i></b></a>
+
+  <!-- 03 Termin -->
+  <section class="row">
+    <div class="col w480">
+      <div class="cell h450 cream t-ch">
+        <div class="sm rv">03</div><div class="lbl rv">Termin</div>
+        <h2 class="hl m rv">Nur, was du<br>freigibst.</h2>
+      </div>
+      <div class="cell h450 pic t-bild low" style="background-image:url(img/schatten.jpg)" role="img" aria-label="Stimmungsbild"></div>
+    </div>
+    <div class="cell w960 h900 cream crop t-kal" style="--x:-171;--y:-1806;--w:1584;--mx:-232;--my:-1683;--mw:1325">
+      <img src="img/termin.jpg" alt="Entwurf Terminseite, Kalender">
+    </div>
+  </section>
+  <a class="pdf dark" href="pdf/eichhorn-termin.pdf" download><span>Termin · ganze Seite</span><b>Als PDF herunterladen<i>↓</i></b></a>
+
+  <!-- Farben + Schrift -->
+  <section class="row sw-row">
+    <div class="cell w360 h360 cream sw"><div class="sm">Creme</div><div class="hex">#E3DFDC</div></div>
+    <div class="cell w360 h360 dark sw"><div class="sm">Dunkel</div><div class="hex">#141615</div></div>
+    <div class="cell w360 h360 foot sw"><div class="sm">Footer</div><div class="hex">#0F1012</div></div>
+    <div class="cell w360 h360 white sw font"><div class="sm">Roundo · Futura</div><div class="hl">Nähe &amp; Distanz.</div></div>
+  </section>
+</main>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.18 });
+  document.querySelectorAll('.cell, .pdf').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
