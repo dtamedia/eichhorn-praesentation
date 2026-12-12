@@ -90,8 +90,11 @@
   #cur svg { width:26px; height:26px; }
   #cur.an span { transform:scale(1); }
   @media (hover:hover) and (pointer:fine) { #cur { display:block; } a.karte { cursor:none; } }
-  #cur.hop g, .pdf.hop b i { animation:hop .7s cubic-bezier(.3,1.5,.5,1); }
-  @keyframes hop { 0% { transform:translateY(0); } 35% { transform:translateY(32%); } 62% { transform:translateY(-8%); } 82% { transform:translateY(4%); } 100% { transform:translateY(0); } }
+  #cur.hop g { animation:hop .7s cubic-bezier(.3,1.5,.5,1); }
+  .pdf:hover b i { --b:.18em; }
+  .pdf.hop b i { animation:hopBar .7s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes hopBar { 0%, 100% { transform:translateY(var(--b,0em)); } 35% { transform:translateY(calc(var(--b,0em) + .1em)); } 62% { transform:translateY(calc(var(--b,0em) - .06em)); } 82% { transform:translateY(calc(var(--b,0em) + .02em)); } }
+  @keyframes hop { 0%, 100% { transform:translateY(0); } 35% { transform:translateY(4.5px); } 62% { transform:translateY(-1.5px); } 82% { transform:translateY(.6px); } }
 
   /* Reveals – alles auf der Kurve „osmo“ */
   .ln { display:block; overflow:hidden; padding-bottom:.22em; margin-bottom:-.22em; }
@@ -279,7 +282,7 @@
     <div class="cell w360 h360 white sw font"><div class="sm">Roundo · Futura</div><div class="hl">Nähe &amp; Distanz.</div></div>
   </section>
 </main>
-<div id="cur" aria-hidden="true"><span><svg viewBox="0 0 24 24"><g><path d="M12 3.5v12M6.5 10 12 15.5 17.5 10"/></g><path d="M5 20h14"/></svg></span></div>
+<div id="cur" aria-hidden="true"><span><svg viewBox="0 0 24 24"><g><path d="M12 2.5v10.5M7 8 12 13l5-5"/></g><path d="M5 20h14"/></svg></span></div>
 
 <script>
   // Überschriften und PDF-Zeilen in Zeilen zerlegen (Masken-Reveal)
