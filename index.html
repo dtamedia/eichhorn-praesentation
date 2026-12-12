@@ -81,13 +81,16 @@
   .karte .meta { margin-top:calc(20 * var(--u)); font-size:calc(14 * var(--u)); opacity:.6; }
   .karte .tt { margin-top:calc(4 * var(--u)); font-size:calc(22 * var(--u)); line-height:1.4; }
   .karte p { margin-top:calc(4 * var(--u)); font-size:calc(16 * var(--u)); line-height:1.4; opacity:.6; }
-  /* Pfeil vor der Karte: wird beim Hover zum Download-Icon, hüpft beim Klick */
+  /* Pfeil vor der Karte bleibt; über den Karten wird der Mauszeiger zum Download-Icon und hüpft beim Klick */
   .pf { position:absolute; left:calc(-40 * var(--u)); top:calc(104 * var(--u)); width:calc(24 * var(--u)); height:calc(24 * var(--u)); }
-  .pf svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; transition:opacity .5s var(--osmo), transform .5s var(--osmo); }
-  .pf .dl { opacity:0; transform:translateY(-40%); }
-  .karte:hover .pf .re, .karte:focus-visible .pf .re { opacity:0; transform:translateX(40%); }
-  .karte:hover .pf .dl, .karte:focus-visible .pf .dl { opacity:1; transform:none; }
-  .hop .pf .dl g, .pdf.hop b i { animation:hop .7s cubic-bezier(.3,1.5,.5,1); }
+  .pf svg, #cur svg { fill:none; stroke:currentColor; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; }
+  .pf svg { position:absolute; inset:0; width:100%; height:100%; }
+  #cur { position:fixed; left:0; top:0; z-index:20; pointer-events:none; display:none; }
+  #cur span { display:grid; place-items:center; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:var(--dark); color:var(--cream); transform:scale(0); transition:transform .45s var(--osmo); }
+  #cur svg { width:26px; height:26px; }
+  #cur.an span { transform:scale(1); }
+  @media (hover:hover) and (pointer:fine) { #cur { display:block; } a.karte { cursor:none; } }
+  #cur.hop g, .pdf.hop b i { animation:hop .7s cubic-bezier(.3,1.5,.5,1); }
   @keyframes hop { 0% { transform:translateY(0); } 35% { transform:translateY(32%); } 62% { transform:translateY(-8%); } 82% { transform:translateY(4%); } 100% { transform:translateY(0); } }
 
   /* Reveals – alles auf der Kurve „osmo“ */
@@ -201,17 +204,17 @@
         <div class="meta">Besteht schon</div><div class="tt">Deine Website</div><p>Bleibt, wie sie ist. Neu im Menü: Magazin und Termin.</p>
       </div>
       <a class="karte rv" style="--k:1" href="pdf/eichhorn-magazin.pdf" download aria-label="Magazin: ganze Seite als PDF herunterladen">
-        <span class="pf" aria-hidden="true"><svg class="re" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg><svg class="dl" viewBox="0 0 24 24"><g><path d="M12 3.5v12M6.5 10 12 15.5 17.5 10"/></g><path d="M5 20h14"/></svg></span>
+        <span class="pf" aria-hidden="true"><svg class="re" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
         <div class="mini"><img src="img/mini-magazin.jpg" alt="Entwurf Magazin"></div>
         <div class="meta">01 · neu</div><div class="tt">Magazin</div><p>Die Übersicht. Alle Texte und Folgen auf einen Blick.</p>
       </a>
       <a class="karte rv" style="--k:2" href="pdf/eichhorn-artikel.pdf" download aria-label="Artikel: ganze Seite als PDF herunterladen">
-        <span class="pf" aria-hidden="true"><svg class="re" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg><svg class="dl" viewBox="0 0 24 24"><g><path d="M12 3.5v12M6.5 10 12 15.5 17.5 10"/></g><path d="M5 20h14"/></svg></span>
+        <span class="pf" aria-hidden="true"><svg class="re" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
         <div class="mini"><img src="img/mini-artikel.jpg" alt="Entwurf Artikel"></div>
         <div class="meta">02 · neu</div><div class="tt">Artikel</div><p>Das Template für einen deiner Artikel.</p>
       </a>
       <a class="karte rv" style="--k:3" href="pdf/eichhorn-termin.pdf" download aria-label="Termin: ganze Seite als PDF herunterladen">
-        <span class="pf" aria-hidden="true"><svg class="re" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg><svg class="dl" viewBox="0 0 24 24"><g><path d="M12 3.5v12M6.5 10 12 15.5 17.5 10"/></g><path d="M5 20h14"/></svg></span>
+        <span class="pf" aria-hidden="true"><svg class="re" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
         <div class="mini"><img src="img/mini-termin.jpg" alt="Entwurf Termin"></div>
         <div class="meta">03 · neu</div><div class="tt">Termin</div><p>Wer mag, bucht direkt online. Von jeder Seite aus erreichbar.</p>
       </a>
@@ -276,6 +279,7 @@
     <div class="cell w360 h360 white sw font"><div class="sm">Roundo · Futura</div><div class="hl">Nähe &amp; Distanz.</div></div>
   </section>
 </main>
+<div id="cur" aria-hidden="true"><span><svg viewBox="0 0 24 24"><g><path d="M12 3.5v12M6.5 10 12 15.5 17.5 10"/></g><path d="M5 20h14"/></svg></span></div>
 
 <script>
   // Überschriften und PDF-Zeilen in Zeilen zerlegen (Masken-Reveal)
@@ -308,10 +312,30 @@
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
   setTimeout(start, 2500);
   // Klick auf Download: Pfeil hüpft einmal
+  const cur = document.getElementById('cur');
   document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click', () => {
-    a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop');
-    setTimeout(() => a.classList.remove('hop'), 800);
+    const z = a.classList.contains('karte') ? cur : a;
+    z.classList.remove('hop'); void z.offsetWidth; z.classList.add('hop');
+    setTimeout(() => z.classList.remove('hop'), 800);
   }));
+  // Mauszeiger wird über den Karten zum Download-Icon
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    let x = 0, y = 0, tx = 0, ty = 0, laeuft = false;
+    const tick = () => {
+      x += (tx - x) * .28; y += (ty - y) * .28;
+      cur.style.transform = `translate(${x}px,${y}px)`;
+      if (Math.abs(tx - x) + Math.abs(ty - y) > .3) requestAnimationFrame(tick); else laeuft = false;
+    };
+    const ueber = el => cur.classList.toggle('an', !!(el && el.closest && el.closest('a.karte')));
+    addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      if (!cur.classList.contains('an')) { x = tx; y = ty; }
+      if (!laeuft) { laeuft = true; requestAnimationFrame(tick); }
+      ueber(e.target);
+    });
+    addEventListener('scroll', () => ueber(document.elementFromPoint(tx, ty)), { passive:true });
+    document.addEventListener('mouseleave', () => cur.classList.remove('an'));
+  }
 </script>
 </body>
 </html>
