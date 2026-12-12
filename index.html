@@ -102,13 +102,14 @@
     .hl { bottom:calc(24 * var(--u)); }
     .xl { font-size:calc(68 * var(--u)); } .l { font-size:calc(64 * var(--u)); } .m { font-size:calc(48 * var(--u)); } .m.q { font-size:calc(44 * var(--u)); }
     .t-title { height:calc(700 * var(--u)); }
-    .t-kopf { height:calc(250 * var(--u)); }
     .t-ch { height:calc(360 * var(--u)); } .t-ch.first { height:calc(400 * var(--u)); }
     .t-bild { height:calc(390 * var(--u)); } .t-bild.low { height:calc(300 * var(--u)); }
-    .t-kal { height:calc(480 * var(--u)); }
-    .t-full { height:auto; }
-    .t-full img { position:static; width:100%; }
-    .crop:not(.t-full) img { left:calc(var(--mx) * var(--u)); top:calc(var(--my) * var(--u)); width:calc(var(--mw) * var(--u)); }
+    /* Entwürfe mobil: als ganze, eingerückte Vorschau statt angeschnittenem Ausschnitt */
+    .crop { height:auto; padding:calc(40 * var(--u)) calc(24 * var(--u)); }
+    .crop img { position:static; width:100%; height:auto; transform:none !important; border-radius:calc(6 * var(--u)); box-shadow:0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(20,22,21,.16); }
+    .crop.t-full { padding:calc(48 * var(--u)) calc(60 * var(--u)); }
+    .crop.t-full img { border-radius:calc(24 * var(--u)); }
+    .crop.t-kal img { border-radius:0; box-shadow:none; }
     .o1 { order:1; } .o2 { order:2; } .o3 { order:3; }
     .pdf { height:calc(132 * var(--u)); flex-direction:column; align-items:flex-start; justify-content:space-between; padding:calc(24 * var(--u)); }
     .pdf span { font-size:calc(14 * var(--u)); }
@@ -180,7 +181,7 @@
       <div class="cell h450 pic t-bild low"><img src="img/schatten.jpg" alt="Stimmungsbild"></div>
     </div>
     <div class="cell w960 h900 cream crop t-kal" style="--x:100;--y:177;--w:760;--mx:24;--my:28;--mw:592">
-      <img src="img/datepicker.jpg" alt="Entwurf Terminseite, Tag und Uhrzeit wählen">
+      <picture><source media="(max-width:767px)" srcset="img/datepicker-m.jpg"><img src="img/datepicker.jpg" alt="Entwurf Terminseite, Tag und Uhrzeit wählen"></picture>
     </div>
   </section>
   <a class="pdf dark" href="pdf/eichhorn-termin.pdf" download><span>Termin · ganze Seite</span><b>Als PDF herunterladen<i>↓</i></b></a>
