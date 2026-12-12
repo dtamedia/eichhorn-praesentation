@@ -39,12 +39,12 @@
   .hl { bottom:calc(44 * var(--u)); font-family:var(--head); font-weight:200; line-height:1.04; letter-spacing:-.01em; }
   .xl { font-size:calc(132 * var(--u)); } .l { font-size:calc(96 * var(--u)); } .m { font-size:calc(64 * var(--u)); }
 
-  .pic { background:center/cover no-repeat; }
+  .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .crop img { position:absolute; max-width:none; left:calc(var(--x) * var(--u)); top:calc(var(--y) * var(--u)); width:calc(var(--w) * var(--u)); height:auto; }
 
   .pdf { height:calc(200 * var(--u)); display:flex; align-items:center; justify-content:space-between; padding:0 calc(48 * var(--u)); text-decoration:none; }
   .pdf span { opacity:.6; }
-  .pdf b { font-family:var(--head); font-weight:200; font-size:calc(56 * var(--u)); letter-spacing:-.01em; background:linear-gradient(currentColor,currentColor) 0 100% / 100% 1px no-repeat; padding-bottom:.08em; transition:background-size .7s var(--osmo); }
+  .pdf b { display:inline-block; font-family:var(--head); font-weight:200; font-size:calc(56 * var(--u)); letter-spacing:-.01em; background:linear-gradient(currentColor,currentColor) 0 100% / 100% 1px no-repeat; padding-bottom:.08em; transition:background-size .7s var(--osmo); }
   .pdf b i { font-style:normal; display:inline-block; margin-left:.35em; transition:transform .7s var(--osmo); }
   .pdf:hover b { background-size:0 1px; background-position:100% 100%; }
   .pdf:hover b i { transform:translateY(.18em); }
@@ -55,13 +55,25 @@
 
   .only-m { display:none; }
 
-  /* ruhiges Einblenden */
+  /* Reveals – alles auf der Kurve „osmo“ */
+  .ln { display:block; overflow:hidden; padding-bottom:.22em; margin-bottom:-.22em; }
+  .ln > span { display:block; }
   @media (prefers-reduced-motion: no-preference) {
-    .js .rv { opacity:0; transform:translateY(calc(28 * var(--u))); transition:opacity 1.1s var(--osmo), transform 1.1s var(--osmo); }
+    .js .cell, .js .pdf { clip-path:inset(100% 0 0 0); transition:clip-path 1.5s var(--osmo) var(--d,0s); }
+    .js .cell.in, .js .pdf.in { clip-path:inset(0 0 0 0); }
+    .js .pic img, .js .crop img { transform:scale(1.22); transition:transform 2s var(--osmo) var(--d,0s); }
+    .js .t-full img { transform-origin:50% 0; }
+    .js .in.pic img, .js .in.crop img { transform:none; }
+    .js .rv { opacity:0; transform:translateY(calc(18 * var(--u))); transition:opacity 1.1s var(--osmo) calc(var(--d,0s) + .45s), transform 1.1s var(--osmo) calc(var(--d,0s) + .45s); }
     .js .in .rv { opacity:1; transform:none; }
-    .js .pic, .js .crop img { transition:transform 1.6s var(--osmo), opacity 1.2s var(--osmo); }
-    .js .cell.pic:not(.in) { opacity:0; }
-    .js .crop:not(.in) img { opacity:0; transform:translateY(calc(40 * var(--u))); }
+    .js .hl.rv { opacity:1; transform:none; transition:none; }
+    .js .ln > span { transform:translateY(112%); transition:transform 1.3s var(--osmo) calc(var(--d,0s) + .35s + var(--i,0) * .09s); }
+    .js .in .ln > span { transform:none; }
+    .js .pdf span { opacity:0; transition:opacity 1.1s var(--osmo) .5s; }
+    .js .pdf.in span { opacity:.6; }
+    .js .pdf:not(.in) b { background-size:0 1px; }
+    .js .pdf b { transition:background-size 1.3s var(--osmo) .7s; }
+    .js .pdf.done b { transition:background-size .7s var(--osmo); }
   }
 
   @media (max-width:767px) {
@@ -121,7 +133,7 @@
       <div class="sm rv">01</div><div class="lbl rv">Magazin</div>
       <h2 class="hl l rv">Nähe &amp;<br>Distanz.</h2>
     </div>
-    <div class="cell w480 h720 pic t-bild o3" style="background-image:url(img/formen.jpg)" role="img" aria-label="Titelbild"></div>
+    <div class="cell w480 h720 pic t-bild o3"><img src="img/formen.jpg" alt="Titelbild"></div>
     <div class="cell w480 h720 dark t-ch o2">
       <div class="sm rv">Dein Wunsch</div>
       <p class="hl m q rv">„Kein Blog.<br>Ein Magazin.“</p>
@@ -153,9 +165,9 @@
         <div class="sm rv">03</div><div class="lbl rv">Termin</div>
         <h2 class="hl m rv">Nur, was du<br>freigibst.</h2>
       </div>
-      <div class="cell h450 pic t-bild low" style="background-image:url(img/schatten.jpg)" role="img" aria-label="Stimmungsbild"></div>
+      <div class="cell h450 pic t-bild low"><img src="img/schatten.jpg" alt="Stimmungsbild"></div>
     </div>
-    <div class="cell w960 h900 cream crop t-kal" style="--x:-171;--y:-1806;--w:1584;--mx:-232;--my:-1683;--mw:1325">
+    <div class="cell w960 h900 cream crop t-kal" style="--x:-171;--y:-46;--w:1584;--mx:-232;--my:-211;--mw:1325">
       <img src="img/termin.jpg" alt="Entwurf Terminseite, Kalender">
     </div>
   </section>
@@ -171,8 +183,31 @@
 </main>
 
 <script>
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.18 });
-  document.querySelectorAll('.cell, .pdf').forEach(el => io.observe(el));
+  // Überschriften und PDF-Zeilen in Zeilen zerlegen (Masken-Reveal)
+  document.querySelectorAll('.hl, .pdf b').forEach(el => {
+    el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map((t, i) => `<span class="ln" style="--i:${i}"><span>${t}</span></span>`).join('');
+  });
+  // Zellen einer Reihe nacheinander
+  document.querySelectorAll('.row').forEach(row => {
+    const mobil = matchMedia('(max-width:767px)').matches;
+    row.querySelectorAll('.cell').forEach((c, i) => c.style.setProperty('--d', (mobil ? 0 : i * .12) + 's'));
+  });
+  // Auslösen über die Position (eine vollständig maskierte Zelle meldet der IntersectionObserver nicht)
+  let offen = [...document.querySelectorAll('.cell, .pdf')];
+  const pruefen = () => {
+    const vh = innerHeight;
+    offen = offen.filter(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top > vh - Math.min(r.height * .12, vh * .12) || r.bottom < 0) return true;
+      el.classList.add('in');
+      if (el.classList.contains('pdf')) setTimeout(() => el.classList.add('done'), 2100);
+      return false;
+    });
+    if (!offen.length) { removeEventListener('scroll', pruefen); removeEventListener('resize', pruefen); }
+  };
+  addEventListener('scroll', pruefen, { passive:true });
+  addEventListener('resize', pruefen);
+  requestAnimationFrame(pruefen); addEventListener('load', pruefen);
 </script>
 </body>
 </html>
